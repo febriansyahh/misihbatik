@@ -73,6 +73,8 @@
                                             <td><?php
                                                 if ($value->status == 1) {
                                                     echo '<span class="badge bg-primary">Selesai</span>';
+                                                } elseif ($value->status == 2) {
+                                                    echo '<span class="badge bg-info">Sudah Diorder</span>';
                                                 } else {
                                                     echo '<span class="badge bg-warning">Belum Selesai</span>';
                                                 }

@@ -187,7 +187,7 @@ function cartcount()
     $ci->load->library('session');
 
     $idcus = $ci->session->userdata('customer')['idcustomer'];
-    $query = $ci->db->query("SELECT a.*, b.nama, b.thumbnail, b.harga, (b.harga * a.jumlah ) AS jumlahharga FROM cart a LEFT JOIN product b ON a.idproduct=b.id WHERE a.`idcustomer` = '$idcus' ");
+    $query = $ci->db->query("SELECT a.*, b.nama, b.thumbnail, b.harga, (b.harga * a.jumlah ) AS jumlahharga FROM cart a LEFT JOIN product b ON a.idproduct=b.id WHERE a.`idcustomer` = '$idcus' AND a.`status` = '0' ");
     $row = $query->num_rows();
     return $row;
 }
@@ -210,6 +210,25 @@ function cartnonclear()
     $query = $ci->db->query("SELECT * FROM cart WHERE `status` = '0' ");
     $row = $query->num_rows();
     return $row;
+}
+
+/**
+ * Normalisasi nomor telepon ke format WhatsApp (62xxxx)
+ */
+function wa_number($nomor)
+{
+    $nomor = preg_replace('/[^0-9]/', '', $nomor);
+    if ($nomor == '') {
+        return '';
+    }
+
+    if (substr($nomor, 0, 1) == '0') {
+        $nomor = '62' . substr($nomor, 1);
+    } elseif (substr($nomor, 0, 2) != '62') {
+        $nomor = '62' . $nomor;
+    }
+
+    return $nomor;
 }
 
 function sosmed()

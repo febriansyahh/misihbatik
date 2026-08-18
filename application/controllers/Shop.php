@@ -88,6 +88,64 @@ class Shop extends CI_Controller
         redirect('shop/cart');
     }
 
+    /**
+     * Proses order langsung di website (bukan via WhatsApp)
+     */
+    public function order()
+    {
+        $this->load->model('Order_model');
+
+        $idorder = $this->Order_model->create();
+        if (!$idorder) {
+            $this->session->set_flashdata('flash', 'ordergagal');
+            redirect('shop/cart');
+        }
+
+        redirect('shop/ordersukses/' . encryption($idorder));
+    }
+
+    /**
+     * Halaman invoice / konfirmasi pesanan
+     */
+    public function ordersukses($id = null)
+    {
+        if (!isset($id)) show_404();
+
+        $this->load->model('Order_model');
+
+        $order = $this->Order_model->detail($id);
+        if (!$order) show_404();
+
+        $data = [
+            'order' => $order,
+            'item' => $this->Order_model->detailbyid($order->idorder),
+        ];
+
+        $this->load->view('front/ordersukses', $data);
+    }
+
+    /**
+     * Halaman invoice siap cetak (sisi customer)
+     */
+    public function invoice($id = null)
+    {
+        if (!isset($id)) show_404();
+
+        $this->load->model('Order_model');
+
+        $order = $this->Order_model->detail($id);
+        if (!$order) show_404();
+
+        $data = [
+            'order' => $order,
+            'item' => $this->Order_model->detailbyid($order->idorder),
+            'status' => $this->Order_model->status_list(),
+            'back' => site_url('shop/ordersukses/' . $id),
+        ];
+
+        $this->load->view('front/invoice', $data);
+    }
+
     function hubungi()
     {
         // _prx("SEDANG PROSES APLIKASI SERVICES");

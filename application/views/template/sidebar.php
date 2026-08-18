@@ -9,6 +9,7 @@
     $berita = $subs == 'berita' ? 'active' : '';
     $respon = $subs == 'responden' ? 'active' : '';
     $cus = $subs == 'customer' ? 'active' : '';
+    $order = $subs == 'order' ? 'active' : '';
     ?>
   <!-- Sidebar Start -->
   <aside class="left-sidebar">
@@ -47,6 +48,14 @@
                               <i class="ti ti-user "></i>
                           </span>
                           <span class="hide-menu">Customer</span>
+                      </a>
+                  </li>
+                  <li class="sidebar-item ">
+                      <a class="sidebar-link <?= $order ?>" href="<?= site_url('core/order') ?>" aria-expanded="false">
+                          <span>
+                              <i class="ti ti-receipt "></i>
+                          </span>
+                          <span class="hide-menu">Pesanan</span>
                       </a>
                   </li>
                   <li class="sidebar-item ">

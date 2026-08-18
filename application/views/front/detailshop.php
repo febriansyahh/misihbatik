@@ -86,8 +86,6 @@
                         }
                         ?>
                     </table>
-
-
                     <a href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#detailProgram" onclick="getdata(this)" data-i="<?= encryption($detail->id) ?>" data-harga="<?= rupiah($detail->harga) ?>" data-val="<?= base64_encode(json_encode($detail)) ?>" class="btn btn-primary btn-sm"><i class="fa fa-cart-plus"></i> Check Out</a>
                 </div>
             </div>
@@ -103,7 +101,7 @@
                 </div>
                 <form action="<?= site_url('shop/checkout') ?>" method="post" enctype="multipart/form-data">
                     <div class="modal-body" style="padding: 3%;">
-                        <input type="text" class="form-control" name="idproduct" id="id_prod" required>
+                        <input type="hidden" class="form-control" name="idproduct" id="id_prod" required>
                         <div class="row">
                             <div class="row mb-2">
                                 <div class="col-lg-2">

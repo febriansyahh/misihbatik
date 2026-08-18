@@ -215,8 +215,11 @@
                             if (count($val) > 0) {
                             ?>
                                 <div class="row">
+                                    <div class="col-md-12 mb-2">
+                                        <button type="button" class="btn btn-primary btn-lg py-3 btn-block w-100" data-bs-toggle="modal" data-bs-target="#modalOrder">Pesan Sekarang</button>
+                                    </div>
                                     <div class="col-md-12">
-                                        <button class="btn btn-black btn-lg py-3 btn-block" target="_blank" onclick="window.location='<?= site_url('shop/hubungi') ?>'">Proses Ke Penjual</button>
+                                        <button class="btn btn-black btn-lg py-3 btn-block w-100" target="_blank" onclick="window.location='<?= site_url('shop/hubungi') ?>'">Proses Ke Penjual</button>
                                     </div>
                                 </div>
                             <?php
@@ -228,6 +231,73 @@
             </div>
         </div>
     </div>
+
+    <?php
+    $cus = $this->session->userdata('customer');
+    if (count($val) > 0) {
+    ?>
+        <div class="modal fade" id="modalOrder" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" style="color: black;">Konfirmasi Pesanan</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <form action="<?= site_url('shop/order') ?>" method="post">
+                        <div class="modal-body" style="padding: 3%;">
+                            <p class="text-black-50">
+                                Lengkapi data di bawah ini. Setelah pesanan dikirim, admin akan menghubungi Anda
+                                melalui WhatsApp untuk konfirmasi dan proses pembayaran.
+                            </p>
+                            <div class="row mb-2">
+                                <div class="col-lg-3">Total Pesanan</div>
+                                <div class="col-lg-9">
+                                    <strong class="text-black"><?= rupiah($total) ?></strong>
+                                </div>
+                            </div>
+                            <hr>
+                            <div class="row mb-2">
+                                <div class="col-lg-3">Nama Penerima</div>
+                                <div class="col-lg-9">
+                                    <input type="text" class="form-control" name="nama" value="<?= isset($cus['nama']) ? $cus['nama'] : '' ?>" placeholder="Ketikkan nama penerima" required>
+                                </div>
+                            </div>
+                            <div class="row mb-2">
+                                <div class="col-lg-3">WhatsApp</div>
+                                <div class="col-lg-9">
+                                    <input type="text" class="form-control" name="nohp" value="<?= isset($cus['nohp']) ? $cus['nohp'] : '' ?>" placeholder="Ketikkan nomor WhatsApp aktif" required>
+                                </div>
+                            </div>
+                            <div class="row mb-2">
+                                <div class="col-lg-3">Email</div>
+                                <div class="col-lg-9">
+                                    <input type="text" class="form-control" name="email" value="<?= isset($cus['email']) ? $cus['email'] : '' ?>" placeholder="Ketikkan email anda" required>
+                                </div>
+                            </div>
+                            <div class="row mb-2">
+                                <div class="col-lg-3">Alamat Kirim</div>
+                                <div class="col-lg-9">
+                                    <textarea name="alamat" class="form-control" rows="2" placeholder="Ketikkan alamat pengiriman lengkap" required><?= isset($cus['alamat']) ? $cus['alamat'] : '' ?></textarea>
+                                </div>
+                            </div>
+                            <div class="row mb-2">
+                                <div class="col-lg-3">Catatan</div>
+                                <div class="col-lg-9">
+                                    <textarea name="catatan" class="form-control" rows="2" placeholder="Catatan tambahan untuk penjual (opsional)"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Batal</button>
+                            <button type="submit" class="btn btn-primary btn-sm">Kirim Pesanan</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    <?php
+    }
+    ?>
 
     <?php
     $contact = contact();
@@ -273,12 +343,21 @@
 
         const flashData = $('.flash-data').data('flashdata');
         console.log(flashData);
-        if (flashData) {
+        if (flashData == 'berhasil') {
             Swal.fire({
                 title: "Hapus Barang di Keranjang Berhasil",
                 icon: "success",
                 showConfirmButton: false,
                 timer: 1500
+            });
+        }
+
+        if (flashData == 'ordergagal') {
+            Swal.fire({
+                title: "Pesanan Gagal Diproses",
+                text: "Pastikan keranjang tidak kosong dan data pemesan sudah terisi.",
+                icon: "error",
+                showConfirmButton: true
             });
         }
 
