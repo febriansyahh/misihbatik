@@ -103,7 +103,7 @@
                 </div>
                 <form action="<?= site_url('shop/checkout') ?>" method="post" enctype="multipart/form-data">
                     <div class="modal-body" style="padding: 3%;">
-                        <input type="hidden" class="form-control" name="idproduct" id="id_prod" required>
+                        <input type="text" class="form-control" name="idproduct" id="id_prod" required>
                         <div class="row">
                             <div class="row mb-2">
                                 <div class="col-lg-2">
@@ -210,7 +210,7 @@
             Swal.fire({
                 title: "Checkout Barang Sukses",
                 icon: "success",
-                title: "Your work has been saved",
+                title: "Checkout Barang berhasil",
                 showConfirmButton: false,
                 timer: 1500
             });
@@ -220,7 +220,7 @@
             Swal.fire({
                 title: "Checkout Barang Gagal",
                 icon: "danger",
-                title: "Your work has been canceled",
+                title: "Checkout Barang gagal",
                 showConfirmButton: false,
                 timer: 1500
             });
