@@ -10,6 +10,9 @@
     $respon = $subs == 'responden' ? 'active' : '';
     $cus = $subs == 'customer' ? 'active' : '';
     $order = $subs == 'order' ? 'active' : '';
+    $reporta = $subs == 'transaksi' ? 'active' : '';
+    $reportb = $subs == 'checkout' ? 'active' : '';
+    $reportc = $subs == 'penjualan' ? 'active' : '';
     ?>
   <!-- Sidebar Start -->
   <aside class="left-sidebar">
@@ -124,6 +127,14 @@
                               <i class="ti ti-file"></i>
                           </span>
                           <span class="hide-menu">Produk Terjual</span>
+                      </a>
+                  </li>
+                  <li class="sidebar-item">
+                      <a class="sidebar-link <?= $reportc ?>" href="<?= site_url('report/penjualan') ?>" aria-expanded="false">
+                          <span>
+                              <i class="ti ti-files"></i>
+                          </span>
+                          <span class="hide-menu">Laporan Penjualan</span>
                       </a>
                   </li>
               </ul>

@@ -65,4 +65,25 @@ class Report extends CI_Controller
         
         $this->load->view('report/checkout', $data);
     }
+
+    public function penjualan()
+    {
+        $this->load->model("Order_model");
+
+        if ($this->input->server('REQUEST_METHOD') === 'POST' && isset($_POST['btnCari'])) {
+            $val = $this->Report_model->penjualanchoice();
+        } else {
+            $val = $this->Report_model->penjualan();
+        }
+
+        $data = [
+            'val' => $val,
+            'status' => $this->Order_model->status_list(),
+            'tglawal' => $this->input->post('tglawal'),
+            'tglakhir' => $this->input->post('tglakhir'),
+            'fstatus' => $this->input->post('status'),
+        ];
+
+        $this->load->view('report/penjualan', $data);
+    }
 }
